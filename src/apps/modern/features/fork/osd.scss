@@ -1,0 +1,64 @@
+/* FORK: Pass 5 player chrome. Playback logic stays in the upstream OSD. */
+
+.videoOsdBottom {
+    background: var(--coldlight-media-player-osd-gradient, linear-gradient(0deg, rgba(1, 2, 2, 0.82), transparent));
+    color: var(--coldlight-media-player-chrome-foreground, #f7f9fa);
+    padding-top: 5.5em;
+}
+
+.skinHeader-withBackground.osdHeader {
+    background: var(--coldlight-media-player-header-gradient, linear-gradient(180deg, rgba(1, 2, 2, 0.82), transparent));
+    color: var(--coldlight-media-player-chrome-foreground, #f7f9fa);
+}
+
+.videoOsdBottom .osdControls {
+    margin: 0 1.25rem 1rem;
+    padding: 0.85rem 1rem 0.7rem;
+    border-radius: var(--coldlight-radius-xl, 0.75rem);
+    background: var(--coldlight-media-surface-glass, rgba(4, 6, 8, 0.64));
+    border: 1px solid var(--coldlight-media-surface-glass-border, rgba(255, 255, 255, 0.12));
+    backdrop-filter: blur(var(--coldlight-media-glass-blur-strong, 16px));
+    box-shadow: var(--coldlight-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));
+}
+
+.osdPositionSlider {
+    height: 1.6em;
+}
+
+.mdl-slider-background-lower,
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--coldlight-media-player-progress, #5285ff);
+    background-color: var(--coldlight-media-player-progress, #5285ff);
+}
+
+.sliderMarker {
+    background: var(--coldlight-theme-dark-foreground, #f7f9fa);
+}
+
+.btnSkip,
+.skipSegmentButton,
+.mediaSegmentSkipButton {
+    border-radius: var(--coldlight-radius-full, 9999px);
+    background: var(--coldlight-media-surface-glass, rgba(4, 6, 8, 0.64));
+    color: var(--coldlight-media-player-chrome-foreground, #f7f9fa);
+    border: 1px solid var(--coldlight-media-focus-tv-ring, #8bb5ff);
+}
+
+.actionSheet,
+.actionSheetMenuItem {
+    background: var(--coldlight-media-surface-glass, rgba(4, 6, 8, 0.86));
+    color: var(--coldlight-theme-dark-foreground, #f7f9fa);
+}
+
+.videoOsdBottom button:focus-visible,
+.layout-tv .videoOsdBottom button:focus {
+    outline: var(--coldlight-media-focus-tv-ring-width, 0.35rem) solid var(--coldlight-media-focus-tv-ring, #8bb5ff);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .videoOsdBottom,
+    .skinHeader-withBackground.osdHeader {
+        transition: none;
+    }
+}

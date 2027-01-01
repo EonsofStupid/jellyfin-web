@@ -10,6 +10,8 @@ import { EventType } from 'constants/eventType';
 import Events, { type Event } from 'utils/events';
 import Typography from '@mui/material/Typography';
 
+import 'apps/modern/features/fork/osd.scss'; // FORK: Pass 5 player chrome
+
 /**
  * Video player page component that renders mui controls for the top controls and the legacy view for everything else.
  */

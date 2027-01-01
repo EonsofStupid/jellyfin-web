@@ -1,12 +1,8 @@
-import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
 import React, { type FC } from 'react';
 
-import LibraryPage from 'apps/modern/features/libraries/components/LibraryPage';
+import ForkLibrary from 'apps/modern/features/fork/ForkLibrary';
 
-const Movies: FC = () => {
-    return (
-        <LibraryPage type={CollectionType.Movies} />
-    );
-};
+// FORK: Pass 5 movie library layout.
+const Movies: FC = () => <ForkLibrary includeItemTypes='Movie' />;
 
 export default Movies;

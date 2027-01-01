@@ -15,6 +15,7 @@ import datetime from 'scripts/datetime';
 import itemHelper from 'components/itemHelper';
 import mediaInfo from 'components/mediainfo/mediainfo';
 import focusManager from 'components/focusManager';
+import 'apps/modern/features/fork/osd.scss'; // FORK: Pass 5 player chrome on the TV/legacy video page
 import Events from 'utils/events';
 import globalize from 'lib/globalize';
 import { appHost } from 'components/apphost';
