@@ -37,7 +37,7 @@ export class BookPlayer {
         this.id = 'bookplayer';
         this.priority = 1;
         this.THEMES = THEMES;
-        if (!userSettings.theme() || userSettings.theme() === 'dark') {
+        if (!userSettings.theme() || userSettings.theme() === 'dark' || userSettings.theme() === 'coldlight') { // FORK: treat ColdLight as a dark book theme
             this.theme = 'dark';
         } else {
             this.theme = 'light';

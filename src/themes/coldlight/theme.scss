@@ -1,0 +1,141 @@
+/* FORK: ColdLight theme maps vendored tokens onto jellyfin-web surfaces. */
+@use './tokens' as cl;
+
+/* Import the base theme with ColdLight token values. Layout stays upstream. */
+@use '../_base/theme' with (
+    $dark: true,
+    $background-default: cl.$media-surface-canvas,
+    $background-paper: cl.$media-surface-raised,
+    $primary-main: cl.$theme-dark-primary,
+    $primary-dark: cl.$color-indigo-600,
+    $primary-light: cl.$color-indigo-300,
+    $primary-hover: cl.$media-surface-overlay,
+    $primary-contrastText: cl.$theme-dark-primary-foreground,
+    $error-main: cl.$theme-dark-destructive,
+    $error-dark: cl.$color-red-800,
+    $error-light: cl.$color-red-400,
+    $error-contrastText: cl.$theme-dark-destructive-foreground,
+    $text-primary: cl.$theme-dark-foreground,
+    $text-secondary: cl.$theme-dark-muted-foreground,
+    $action-focus: cl.$media-focus-ring,
+    $action-hover: cl.$theme-dark-muted,
+    $divider: cl.$theme-dark-border,
+    $appBar-defaultBg: cl.$media-surface-glass,
+    $appBar-transparentBg: cl.$media-player-chrome,
+    $filledInput-bg: cl.$theme-dark-input,
+    $filledInput-borderColor: cl.$theme-dark-border,
+    $card-borderRadius: cl.$radius-lg,
+    $alert-infoFilledBg: cl.$theme-dark-info,
+    $alert-infoFilledColor: cl.$theme-dark-info-foreground,
+    $button-inheritContainedBg: cl.$theme-dark-secondary,
+    $button-inheritContainedHoverBg: cl.$theme-dark-muted,
+    $snackbarContent-bg: cl.$theme-dark-popover,
+    $snackbarContent-color: cl.$theme-dark-popover-foreground,
+    $secondary-main: cl.$media-focus-tv-ring,
+    $secondary-contrastText: cl.$theme-dark-primary-foreground,
+    $surface-overlay: cl.$media-surface-glass
+);
+
+/* Token custom properties for this theme only. */
+@import './tokens.css';
+
+html,
+body {
+    font-family: cl.$font-sans, 'Noto Sans', sans-serif;
+}
+
+* {
+    scrollbar-color: cl.$theme-dark-muted cl.$media-surface-raised;
+}
+
+.skinHeader-withBackground,
+.mainDrawer,
+.dialog,
+.actionSheet {
+    backdrop-filter: blur(cl.$media-glass-blur);
+    border-color: cl.$media-surface-glass-border;
+}
+
+.backgroundContainer.withBackdrop {
+    background: cl.$media-artwork-scrim;
+    opacity: 1;
+}
+
+.detailRibbon {
+    background: cl.$media-surface-overlay;
+}
+
+.videoOsdBottom {
+    background: cl.$media-player-osd-gradient;
+    color: cl.$media-player-chrome-foreground;
+}
+
+.skinHeader-withBackground.osdHeader {
+    background: cl.$media-player-header-gradient;
+    color: cl.$media-player-chrome-foreground;
+}
+
+.itemProgressBarForeground {
+    background-color: cl.$media-player-progress;
+}
+
+.itemProgressBar {
+    background-color: cl.$media-player-progress-track;
+}
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.card.show-focus:not(.show-animation) .cardBox.visualCardBox,
+.card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
+    outline: cl.$media-focus-ring-width solid cl.$media-focus-ring;
+}
+
+.layout-tv .card:focus .cardBox.visualCardBox,
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.layout-tv .card.show-focus .cardBox.visualCardBox,
+.layout-tv .card.show-focus .cardBox:not(.visualCardBox) .cardScalable {
+    outline: cl.$media-focus-tv-ring-width solid cl.$media-focus-tv-ring;
+    box-shadow: cl.$media-focus-tv-glow;
+}
+
+.defaultCardBackground1 {
+    background-color: cl.$media-artwork-placeholder;
+}
+
+.defaultCardBackground2 {
+    background-color: cl.$media-artwork-placeholder-alt;
+}
+
+.defaultCardBackground3 {
+    background-color: cl.$color-indigo-800;
+}
+
+.defaultCardBackground4 {
+    background-color: cl.$color-violet-900;
+}
+
+.defaultCardBackground5 {
+    background-color: cl.$color-cyan-900;
+}
+
+/* Hardcoded upstream cyan that bypasses theme variables. Keep layout, swap colour. */
+.mdl-slider,
+.button-accent-flat {
+    color: cl.$media-player-progress;
+}
+
+.mdl-slider::-webkit-slider-thumb,
+.mdl-slider::-moz-range-thumb,
+.mdl-slider::-ms-thumb,
+.mdl-slider-background-lower,
+.sliderMarker.watched {
+    background: cl.$media-player-progress;
+    background-color: cl.$media-player-progress;
+}
+
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4 {
+    border-color: cl.$theme-dark-primary;
+}
