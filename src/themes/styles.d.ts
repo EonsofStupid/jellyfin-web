@@ -5,6 +5,7 @@ declare module '@mui/material/styles' {
     interface ColorSchemeOverrides {
         appletv: true;
         blueradiance: true;
+        coldlight: true; // FORK: ColdLight color scheme
         purplehaze: true;
         wmc: true;
     }

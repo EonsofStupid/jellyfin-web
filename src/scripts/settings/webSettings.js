@@ -57,8 +57,9 @@ export function getServers() {
 }
 
 const baseDefaultTheme = {
-    'name': 'Dark',
-    'id': 'dark',
+    // FORK: ColdLight is the default theme when web config is missing
+    'name': 'ColdLight',
+    'id': 'coldlight',
     'default': true
 };
 
