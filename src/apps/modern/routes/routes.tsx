@@ -23,6 +23,14 @@ export const APP_ROUTES: RouteObject[] = [
                 Component: ConnectionRequired,
                 children: [
                     ...ASYNC_USER_ROUTES.map(toAsyncPageRoute),
+                    // FORK: Pass 5 details page takes precedence over the legacy details route.
+                    {
+                        path: 'details',
+                        lazy: async () => {
+                            const { default: Component } = await import('./details');
+                            return { Component };
+                        }
+                    },
                     ...LEGACY_USER_ROUTES.map(toViewManagerPageRoute),
 
                     // The video page is special since it combines new controls with the legacy view

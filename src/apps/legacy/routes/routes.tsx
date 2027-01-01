@@ -24,6 +24,11 @@ export const APP_ROUTES: RouteObject[] = [
                 Component: ConnectionRequired,
                 children: [
                     ...ASYNC_USER_ROUTES.map(toAsyncPageRoute),
+                    // FORK: TV/legacy layout uses the Pass 5 pages for home, libraries, and details.
+                    { path: 'home', lazy: async () => ({ Component: (await import('../../modern/features/fork/ForkHome')).default }) },
+                    { path: 'movies', lazy: async () => ({ Component: (await import('../../modern/routes/movies')).default }) },
+                    { path: 'tv', lazy: async () => ({ Component: (await import('../../modern/routes/shows')).default }) },
+                    { path: 'details', lazy: async () => ({ Component: (await import('../../modern/features/fork/ForkDetails')).default }) },
                     ...LEGACY_USER_ROUTES.map(toViewManagerPageRoute)
                 ],
                 ErrorBoundary

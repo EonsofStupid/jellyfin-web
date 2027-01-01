@@ -48,7 +48,8 @@ export const Component = () => {
                             isDrawerOpen={isDrawerOpen}
                             onDrawerButtonClick={onToggleDrawer}
                         />
-                        {isLibraryPath(location.pathname) && <LibraryToolbar />}
+                        {/* FORK: Pass 5 movie and series libraries use their own glass header. */}
+                        {isLibraryPath(location.pathname) && !location.pathname.startsWith('/movies') && !location.pathname.startsWith('/tv') && <LibraryToolbar />}
                     </OffsetAppBar>
 
                     {
